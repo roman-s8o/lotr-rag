@@ -5,9 +5,30 @@ def format_response(answer: str, sources: List[Dict[str, Any]]) -> str:
     answer = re.sub(r'^Based on the provided (text )?excerpts?,?\s*', '', answer, flags=re.IGNORECASE)
     answer = re.sub(r'^According to the (provided )?(text )?excerpts?,?\s*', '', answer, flags=re.IGNORECASE)
     
+    answer = re.sub(
+        r"I don't have sufficient information in the provided text to answer this question accurately\.",
+        "This information is not present in The Lord of the Rings corpus provided to the assistant.",
+        answer,
+        flags=re.IGNORECASE
+    )
+    
+    answer = re.sub(
+        r"I don't have sufficient information.*?accurately\.",
+        "This information is not present in The Lord of the Rings corpus provided to the assistant.",
+        answer,
+        flags=re.IGNORECASE
+    )
+    
     response_parts = [answer]
     
-    if "don't have sufficient information" in answer.lower() or "no information" in answer.lower():
+    no_info_patterns = [
+        "don't have sufficient information",
+        "no information",
+        "not present in",
+        "not available in"
+    ]
+    
+    if any(pattern in answer.lower() for pattern in no_info_patterns):
         return answer
     
     if sources:

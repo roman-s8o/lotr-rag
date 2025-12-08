@@ -12,11 +12,11 @@ class Settings:
     OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
     MODEL_NAME = os.getenv("MODEL_NAME", "gemma3:latest")
     EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "nomic-embed-text:latest")
-    CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", 1000))
-    CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", 200))
+    CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", 800))
+    CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", 150))
     
-    TOP_K = int(os.getenv("TOP_K", 10))
-    SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.45))
+    TOP_K = int(os.getenv("TOP_K", 15))
+    SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.5))
     LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", 0.3))
     MAX_RESPONSE_LENGTH = int(os.getenv("MAX_RESPONSE_LENGTH", 1500))
 

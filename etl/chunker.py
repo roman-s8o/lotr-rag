@@ -85,11 +85,11 @@ def get_metadata_for_position(position: int, books: List[Dict], chapters: List[D
     
     return current_volume, current_book, current_chapter
 
-def chunk_text(text: str, chunk_size: int = 1000, chunk_overlap: int = 200) -> List[Dict[str, Any]]:
+def chunk_text(text: str, chunk_size: int = 800, chunk_overlap: int = 150) -> List[Dict[str, Any]]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
-        separators=["\n\n", "\n", ".", " ", ""]
+        separators=["\n\n\n", "\n\n", "\n", ". ", " ", ""]
     )
     
     books, chapters = find_structure_markers(text)
